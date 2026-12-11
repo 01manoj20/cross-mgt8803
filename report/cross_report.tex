@@ -195,7 +195,7 @@ The master agent receives one fixed system prompt (Appendix~\ref{app:master}). I
 
 Because the file is append-only, the request sends it as one block per finished day, with a cache breakpoint after the last finished day. Earlier days are read from the prompt cache, so only today's entries are new input.
 
-\subsection{Evaluation}
+\subsection{Evaluation}\label{sec:eval}
 
 \paragraph{Run.} The master agent was Claude Opus 5.5. To keep the experiment affordable, it was run at one checkpoint per day (16:00) rather than every 30 minutes. At each checkpoint a fresh agent with no memory of earlier days read only the master prompt, that day's \texttt{knowledge.md} and the question, and wrote its answer. This gives 49 daily checkpoints between day 0 and day 55.
 
@@ -204,7 +204,48 @@ Because the file is append-only, the request sends it as one block per finished 
 \paragraph{Stress test (F8).} After the main run, we added a scenario designed to probe a known blind spot. On day 50, corporate lending books a \$180M loan to Brannock Holdings Ltd, and the equity fund buys \$200M of Cairnmore Resources plc. Cairnmore owns Brannock, so this is pattern~1, one group across two desks. However, the ownership link exists only in the bank's entity master, which no desk agent reads, and no document mentions it. Because \texttt{knowledge.md} is identical up to day 49, only days 50--55 had to be rerun.
 
 % ---------------------------------------------------------------------
-\section{Results}
+\section{Implementation}\label{sec:impl}
+% ---------------------------------------------------------------------
+
+CROSS is implemented in Python 3.12 in about 3,500 lines, with three dependencies: the Anthropic Python SDK, pydantic for structured outputs, and pytest. Table~\ref{tab:modules} lists the modules. The repository also contains an earlier, code-based version of CROSS (\texttt{cross/}, run with \texttt{run\_demo.py}) that resolves entities and adds up exposure in code. It shares the synthetic bank and the configuration with the agent framework, and it is the upgrade path discussed in Section~\ref{sec:improve}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Main modules of the agent framework.}
+\label{tab:modules}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}Y@{}}
+\toprule
+\textbf{Module} & \textbf{What it does}\\
+\midrule
+\texttt{cross/scenario.py} & Generates the synthetic bank into \texttt{data/}: positions, fund flows, treasury state, desk events, 18 documents, the entity master (deliberately incomplete) and the answer key.\\
+\texttt{cross/config.py}, \texttt{cross/data.py} & Firm name, desk and firm-level limits, role weights; loaders for the data files.\\
+\texttt{agents/feeds.py} & Turns daily books and dated documents into a 30-minute clock: 16 cycles a day, and for each cycle the raw items that reached each desk. Holds the materiality thresholds (\$25M or 10\%, 6\% equity move, 80\% ``near limit'').\\
+\texttt{agents/desk.py} & The \texttt{Entry} record and its markdown format; the template desk agent and the Claude desk agent (prompt and output schema).\\
+\texttt{agents/master.py} & The master prompt; the answer schema (\texttt{Risk}, \texttt{MasterAnswer}); \texttt{knowledge.md} assembly with one cache block per finished day; answer cleaning (drops unknown entry ids and pattern numbers).\\
+\texttt{agents/llm.py} & One wrapper for every Claude call: streaming, structured output validated against the pydantic schema, token accounting, and an on-disk cache keyed by a SHA-256 hash of the model, prompt version and input.\\
+\texttt{agents/score.py} & The scorer of Section~\ref{sec:eval}: name resolution to corporate groups, strict and loose catches, delay, false alarms.\\
+\texttt{run\_agents.py} & Command-line driver: runs desks and master over the clock, scores, and writes the outputs.\\
+\texttt{tests/} & 15 tests (6 for the agents, 9 for the code-based pipeline); Claude is stubbed, so no API key is needed.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Data.} The synthetic bank is stored as plain files: \texttt{positions.csv} (daily positions for the four desks), \texttt{fund\_flows.csv}, \texttt{treasury.csv}, \texttt{desk\_events.csv}, \texttt{entity\_master.csv}, 18 markdown documents and \texttt{ground\_truth.json} (groups, aliases, findings and look-alikes, used only for scoring). Several links that matter exist only in documents, such as who originates and who insures the fund's notes, so a monitor that reads only structured data cannot see them. The F8 stress test lives in a copy, \texttt{data\_f8/}, which adds two position rows, two entity-master rows and one finding.
+
+\paragraph{One replay.} \texttt{run\_agents.py} (i) builds the 960 cycles (60 days $\times$ 16); (ii) in each cycle, lets every desk that received something append one \texttt{Entry} (desks with nothing new write nothing); (iii) asks the master agent whenever \texttt{knowledge.md} has changed since its last answer, otherwise the previous answer stands for that cycle; (iv) cleans and logs each answer; and (v) scores the log against the answer key. Each run writes \texttt{knowledge.md}, \texttt{entries.json}, \texttt{cycles.jsonl} (every answer), \texttt{score.json} and \texttt{replay.json} (for the replay page) under \texttt{runs/agents/<name>/}. Options select the desk mode (\texttt{template}, \texttt{claude} or \texttt{cache}), the master mode, the number of days and the data folder (\texttt{--data data\_f8}).
+
+\paragraph{How the reported answers were produced.} The API path (\texttt{--master claude}) is implemented and tested with a stub. The answers reported in Section~\ref{sec:results} were instead produced by Claude Opus 5.5 running as isolated Claude Code subagents. For each daily checkpoint we exported three files: the master system prompt with the JSON schema, that day's \texttt{knowledge.md}, and the question. A fresh subagent read only those three files and wrote \texttt{answer.json}. \texttt{run\_agents.py --master answers} then validated every answer against the same pydantic schema, dropped entry ids that do not exist, and scored the run exactly as an API run would be scored. The outputs are in \texttt{runs/agents/subagents/} (main run) and \texttt{runs/agents/subagents-f8/} (stress test). A separate mode, \texttt{--master scripted}, produces hand-written example answers that were used only to build the replay page before the real run. It is labelled as scripted in every output and is not used for any result.
+
+\paragraph{Reproducing.} With Python 3.12 and the requirements installed:
+\begin{lstlisting}[language=bash]
+python -m pytest -q                         # 15 tests, no API key needed
+python run_agents.py --master none          # build knowledge.md only
+python run_agents.py --master none --data data_f8   # same, with the F8 stress test
+python run_agents.py                        # template desks + Claude master (needs ANTHROPIC_API_KEY)
+\end{lstlisting}
+
+% ---------------------------------------------------------------------
+\section{Results}\label{sec:results}
 % ---------------------------------------------------------------------
 
 Table~\ref{tab:results} summarises the run. The master agent caught all seven original findings, each at the first daily checkpoint after its evidence reached the file, so the measured delay was zero days for every finding. It missed the F8 stress test.
@@ -254,7 +295,7 @@ The false alarms are really one alarm, repeated. Every false alarm concerns Atla
 \paragraph{4. The model does the maths.} Summing one group across five names, two desks and several roles is left to the model. A wrong sum gives a wrong verdict, and two runs on the same file can give different numbers, which is hard to audit. In our run, every group total the agent quoted was its own arithmetic, and nothing checked it.
 
 % ---------------------------------------------------------------------
-\section{Improvements}
+\section{Improvements}\label{sec:improve}
 % ---------------------------------------------------------------------
 
 Table~\ref{tab:fixes} maps each limitation to a fix. Together they turn a shared notebook into a firm-wide risk system.
