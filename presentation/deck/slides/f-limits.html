@@ -1,0 +1,26 @@
+<section id="f-limits">
+<p class="eyebrow">LIMITATIONS 1–2 · WHAT THE MODEL CAN’T SEE</p>
+<h2>It can only connect what reaches the file</h2>
+<div class="lim">
+<div class="card">
+<h3>Blind to missing links</h3>
+<p class="k">WHAT HAPPENS</p>
+<p class="t">The model links two companies only if the link appears somewhere in its data or metadata. A tie kept in a system no agent reads is invisible.</p>
+<p class="k">IN OUR RUN</p>
+<p class="t">F8 missed: a $180M Brannock loan and a $200M Cairnmore stake, linked only in the entity master. 0 of 6 answers named them.</p>
+<p class="k fix">FIX · ENTITY METADATA</p>
+<p class="t">Resolve every name against the entity master and a registry (LEI, parents, subsidiaries) before it reaches the agent.</p>
+</div>
+<div class="card">
+<h3>Far-apart events</h3>
+<p class="k">WHAT HAPPENS</p>
+<p class="t">Related facts arrive weeks apart, from different desks, under different names. In one long file the model must notice both.</p>
+<p class="k">IN OUR RUN</p>
+<p class="t">Orion’s hedge on day 8 (K-0014) and Orion’s non-renewal on day 55 (K-0096): 81 entries apart here, ~2.4M tokens at a 40-desk bank.</p>
+<p class="k fix">FIX · GRAPH-BASED ARCHITECTURE</p>
+<p class="t">Companies, positions and documents as nodes; ownership, insurance and hedges as edges. Day 55 meets day 8 in one hop.</p>
+</div>
+</div>
+<p class="pnum"></p>
+<aside>Our first two limitations are about what the master agent can see. One: it is blind to missing links. A language model can only connect two companies if the connection appears somewhere in what it reads, in the data or the metadata. If the ownership tie lives in a system no agent reads, there is nothing to connect. That is exactly F8. On day 50, knowledge.md showed a 180 million loan to Brannock Holdings and a 200 million stake in Cairnmore Resources. Cairnmore owns Brannock, but only the bank's entity master says so. None of the six answers from day 50 to day 55 even mentioned the two names. The fix is to give the agents that metadata: resolve every company name against the entity master and an external registry, using identifiers like the LEI and the parent and subsidiary tree, before the entry is written. Two: far-apart events. Related facts can arrive weeks apart, from different desks, under different names. In our replay the Orion hedge was written on day 8 and Orion's decision not to renew its insurance on day 55, 81 entries later. Our agent still connected them, because our file is small. At a 40-desk bank the same gap would be roughly 2.4 million tokens, which is an estimate, and well past what a model can hold or reliably attend to. The fix is a graph-based architecture. Companies, positions and documents become nodes, and ownership, insurance, lending and hedging become edges. Then a new fact about Orion joins every older fact about Orion in one hop, however long ago it was written.</aside>
+</section>

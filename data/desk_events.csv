@@ -1,0 +1,4 @@
+day,date,desk,entity,event_type,detail
+25,2026-02-09,CORP_LEND,Verdant Capital UK Ltd,watchlist_add,internal rating 5 -> 7; no new lending
+43,2026-03-05,CORP_LEND,Kestrel Aluminium (Dunmore) Ltd,watchlist_add,late supplier payments reported
+56,2026-03-24,AM_SCF,Larkspur Supply Chain Finance Fund,fund_suspended,redemptions suspended; insurer cover lapsed

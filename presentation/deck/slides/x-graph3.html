@@ -1,0 +1,17 @@
+<section id="x-graph3">
+<p class="eyebrow">APPENDIX B · BRAINSTORM: A GRAPH-BASED CROSS</p>
+<h2>The seven patterns become graph queries</h2>
+<table class="gq">
+<tr><th style="width:30%">Pattern</th><th>Query on the graph</th></tr>
+<tr><td><b class="pn">1</b>&nbsp;&nbsp;Same counterparty</td><td>One group reached by positions from two or more desks; sum exposure against the limit</td></tr>
+<tr><td><b class="pn">2</b>&nbsp;&nbsp;Same risk factor</td><td>Positions on two or more desks with “exposed to” edges into one factor node</td></tr>
+<tr><td><b class="pn">3</b>&nbsp;&nbsp;Hedge becomes risk</td><td>A “hedges with” or “insures” edge to a party that is itself exposed to the hedged risk</td></tr>
+<tr><td><b class="pn">4</b>&nbsp;&nbsp;Liquidity at once</td><td>Two or more cash needs on one funding source inside the same window</td></tr>
+<tr><td><b class="pn">5</b>&nbsp;&nbsp;Crowded trade, wrong-way</td><td>Exposure to a party with new warning edges; one strategy held across funds</td></tr>
+<tr><td><b class="pn">6</b>&nbsp;&nbsp;Parent steps in</td><td>A “sponsors” edge from the bank to a fund whose holdings touch a stressed node</td></tr>
+<tr><td><b class="pn">7</b>&nbsp;&nbsp;Contradicting signals</td><td>A “warns about” edge on a company and a new or larger position in it from another desk</td></tr>
+</table>
+<p class="small" style="margin-top:28px"><b class="ink">Trade-offs:</b> entity resolution must be right, the schema needs upkeep, and a wrong edge produces a confident false alarm. Prototype in networkx; a graph database such as Neo4j in production.</p>
+<p class="pnum"></p>
+<aside>With a graph, each of the seven patterns becomes a query you can run in code, rather than something the model has to notice while reading. Pattern 1 is a group with positions from two or more desks, summed against the limit. Pattern 2 is several desks pointing at the same risk factor. Pattern 3 is a hedge or insurance edge to a party that is already exposed to the same risk. Pattern 4 is several cash needs on one funding source at once. Pattern 5 is exposure to a party that is getting new warnings, or one strategy spread across funds. Pattern 6 is the bank sponsoring a fund that touches a stressed name. Pattern 7 is a warning on a company while another desk adds to it. The trade-offs are real. Everything depends on resolving names correctly, the schema has to be maintained as products change, and a wrong edge produces a confident false alarm, so the review step matters. We would prototype with networkx in Python and move to a graph database such as Neo4j for production.</aside>
+</section>

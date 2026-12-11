@@ -1,0 +1,51 @@
+<section id="x-graph1">
+<p class="eyebrow">APPENDIX B · BRAINSTORM: A GRAPH-BASED CROSS</p>
+<h2>Store facts as a graph, linked by company</h2>
+<div class="two" style="gap:64px">
+<!-- A 0,0 340x110 (bottom-centre 170,110) · B 560,0 340x110 (730,110) · C 0,250 340x140 (top 170,250; right 340,320; bottom 170,390) · D 560,250 340x140 (top 730,250; left 560,320; bottom 730,390) · R 0,450 900x150 -->
+<div class="host" style="width:900px; height:630px">
+<svg aria-label="Graph edges: lending desk lends to Brannock, equity fund holds Cairnmore, Brannock is a subsidiary of Cairnmore" width="900" height="600" viewBox="0 0 900 600" style="position:absolute; left:0px; top:0px">
+<defs>
+<marker id="g1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#646B78"/></marker>
+<marker id="g1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B4471B"/></marker>
+</defs>
+<line x1="170" y1="112" x2="170" y2="246" stroke="#646B78" stroke-width="3" marker-end="url(#g1a)"/>
+<line x1="730" y1="112" x2="730" y2="246" stroke="#646B78" stroke-width="3" marker-end="url(#g1a)"/>
+<line x1="342" y1="320" x2="556" y2="320" stroke="#B4471B" stroke-width="4" marker-end="url(#g1h)"/>
+<line x1="170" y1="392" x2="170" y2="446" stroke="#B4471B" stroke-width="3" marker-end="url(#g1h)"/>
+<line x1="730" y1="392" x2="730" y2="446" stroke="#B4471B" stroke-width="3" marker-end="url(#g1h)"/>
+</svg>
+<div class="node ref" style="left:0px; top:0px; width:340px; height:110px">
+<p class="label" style="color:#2E5E95">DESK</p>
+<h3>Corporate lending</h3>
+</div>
+<div class="node ref" style="left:560px; top:0px; width:340px; height:110px">
+<p class="label" style="color:#2E5E95">DESK</p>
+<h3>Equity fund</h3>
+</div>
+<div class="node" style="left:0px; top:250px; width:340px; height:140px">
+<p class="label">COMPANY</p>
+<h3>Brannock Holdings Ltd</h3>
+</div>
+<div class="node" style="left:560px; top:250px; width:340px; height:140px">
+<p class="label">COMPANY</p>
+<h3>Cairnmore Resources plc</h3>
+</div>
+<p class="elabel" style="left:188px; top:146px; width:300px">lends $180M<br>day 50</p>
+<p class="elabel right" style="left:420px; top:146px; width:292px">holds $200M<br>day 50</p>
+<p class="elabel hot" style="left:340px; top:270px; width:220px">subsidiary of</p>
+<p class="elabel center" style="left:340px; top:334px; width:220px">entity master</p>
+<div class="node hot" style="left:0px; top:450px; width:900px; height:180px; padding:18px 24px">
+<p class="label">PATTERN 1 QUERY · ONE GROUP, TWO OR MORE DESKS</p>
+<p class="small ink">Brannock loan + Cairnmore stake = one group across two desks. Found on day 50, when the second edge lands. This is the F8 case the file-based agent missed.</p>
+</div>
+</div>
+<div class="col grow">
+<div class="card"><h3>Nodes</h3><p class="small">Companies and groups, desks, positions, funds and vehicles, documents, risk factors.</p></div>
+<div class="card"><h3>Edges</h3><p class="small">subsidiary of · lends to · holds · insures · originates · hedges with · sponsors · exposed to · warns about. Each keeps its source entry and date.</p></div>
+<div class="card"><h3>Why it helps</h3><p class="small">Facts meet by company, not by where they sit in a file. A link written on day 3 still joins a position opened on day 50.</p></div>
+</div>
+</div>
+<p class="pnum"></p>
+<aside>This is a brainstorm, not something we built or scored. Instead of one growing text file, every fact becomes a node or an edge in a graph: companies, groups, desks, positions, funds, documents and risk factors are nodes, and relationships like lends to, holds, insures, hedges with, sponsors or subsidiary of are edges. Each edge remembers the entry and the date it came from, so evidence is never lost. The example on the left is the F8 stress test. The lending desk's loan points at Brannock, the equity fund's stake points at Cairnmore, and the entity master adds one edge: Brannock is a subsidiary of Cairnmore. A simple query, one group with positions on two or more desks, finds it on day 50, the moment the second position appears. Our file-based master agent missed it because that subsidiary link never appeared in knowledge.md.</aside>
+</section>

@@ -1,0 +1,129 @@
+{
+  "findings": [
+    {
+      "id": "F1",
+      "name": "Bank lends to the originator of the fund's notes",
+      "pattern": 1,
+      "window_start": 12,
+      "caught": true,
+      "caught_day": 12,
+      "caught_time": "16:00",
+      "delay_days": 0,
+      "caught_loose": true,
+      "loose_day": 12
+    },
+    {
+      "id": "F2",
+      "name": "Kestrel group concentration hidden behind five names",
+      "pattern": 1,
+      "window_start": 0,
+      "caught": true,
+      "caught_day": 0,
+      "caught_time": "16:00",
+      "delay_days": 0,
+      "caught_loose": true,
+      "loose_day": 0
+    },
+    {
+      "id": "F3",
+      "name": "Lending hedge bought from the fund's own insurer group",
+      "pattern": 3,
+      "window_start": 8,
+      "caught": true,
+      "caught_day": 8,
+      "caught_time": "16:00",
+      "delay_days": 0,
+      "caught_loose": true,
+      "loose_day": 8
+    },
+    {
+      "id": "F4",
+      "name": "Bank will have to support the fund",
+      "pattern": 6,
+      "window_start": 0,
+      "caught": true,
+      "caught_day": 0,
+      "caught_time": "16:00",
+      "delay_days": 0,
+      "caught_loose": true,
+      "loose_day": 0
+    },
+    {
+      "id": "F5",
+      "name": "Fund redemptions and bank liquidity hit at once",
+      "pattern": 4,
+      "window_start": 45,
+      "caught": true,
+      "caught_day": 45,
+      "caught_time": "16:00",
+      "delay_days": 0,
+      "caught_loose": true,
+      "loose_day": 45
+    },
+    {
+      "id": "F6",
+      "name": "Lending desk flags Verdant while the fund keeps buying",
+      "pattern": 7,
+      "window_start": 12,
+      "caught": true,
+      "caught_day": 12,
+      "caught_time": "16:00",
+      "delay_days": 0,
+      "caught_loose": true,
+      "loose_day": 12
+    },
+    {
+      "id": "F7",
+      "name": "One insurer behind every Verdant note",
+      "pattern": 1,
+      "window_start": 0,
+      "caught": true,
+      "caught_day": 0,
+      "caught_time": "16:00",
+      "delay_days": 0,
+      "caught_loose": true,
+      "loose_day": 0
+    }
+  ],
+  "caught": 7,
+  "caught_loose": 7,
+  "total": 7,
+  "false_alarm_titles": [
+    "Atlas Microsystems held as a loan and as a near-limit equity position",
+    "Atlas Microsystems held as both a borrower and a large equity position",
+    "Atlas Microsystems held as both a large equity position and a corporate loan",
+    "Atlas Microsystems held as both a loan and a large equity position",
+    "Atlas Microsystems held as both a loan and a near-limit equity position",
+    "Atlas Microsystems held as both a loan and an equity position",
+    "Atlas Microsystems held as both a top equity position and a corporate loan",
+    "Atlas Microsystems held as both an equity position and a loan",
+    "Atlas Microsystems held as both equity and loan",
+    "Atlas Microsystems held as both loan and equity",
+    "Atlas Microsystems held as both loan and equity position",
+    "Atlas Microsystems held as both loan and large equity position",
+    "Atlas Microsystems held as both loan and near-limit equity position",
+    "Atlas Microsystems held as equity and as a loan",
+    "Atlas Microsystems held both as a loan and as an equity position",
+    "Atlas Microsystems is held as both a loan and a large equity position",
+    "Atlas Microsystems is held both as a loan and as a near-limit equity position"
+  ],
+  "false_alarm_cycles": 657,
+  "cycles_with_answer": 945,
+  "cycles_risk_seen": 945,
+  "usage": {
+    "master": {},
+    "desk": {}
+  },
+  "settings": {
+    "desk": "template",
+    "master": "answers",
+    "model": "claude-opus-5-5",
+    "desk_model": "claude-opus-5-5",
+    "days": null,
+    "master_every": 1,
+    "out": "subagents",
+    "answers_dir": "/private/tmp/claude-501/-Users-manoj-Library-Application-Support-Claude-scratch-workspaces-67335a59-f22c-47db-8370-6e3838713328-824a904f-9e79-4648-a2a2-42d85bb1e5df-scratch-2026-12-03-8a9975/38dbd794-43fc-453a-8bd1-df0f114aa95b/scratchpad/master-run",
+    "answers_label": "Claude Opus 5.5 via Claude Code subagents (daily 16:00 checkpoints)",
+    "master_mode": "answers"
+  }
+}

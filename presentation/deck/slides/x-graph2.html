@@ -1,0 +1,18 @@
+<section id="x-graph2">
+<p class="eyebrow">APPENDIX B · BRAINSTORM: A GRAPH-BASED CROSS</p>
+<h2>Each cycle: write facts, query what changed, explain</h2>
+<div class="steps" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr">
+<div class="step"><p class="stepnum">1</p><h3>Extract</h3><p class="chip llm">Desk agent · LLM</p><p class="small">Turns new documents into facts, e.g. “Brannock is a subsidiary of Cairnmore”. Book changes arrive as rows.</p></div>
+<div class="step"><p class="stepnum">2</p><h3>Resolve</h3><p class="chip">Code</p><p class="small">Matches every name to the entity master and a registry, merges aliases, writes edges with source and date.</p></div>
+<div class="step"><p class="stepnum">3</p><h3>Query</h3><p class="chip">Code · MCP tools</p><p class="small">Looks two or three hops around each changed node, runs the seven pattern queries, sums exposure by group.</p></div>
+<div class="step"><p class="stepnum">4</p><h3>Explain</h3><p class="chip llm">Master agent · LLM</p><p class="small">Sees only the matching subgraph and its source documents. Writes the alert, cites edges, sets severity.</p></div>
+<div class="step"><p class="stepnum">5</p><h3>Review</h3><p class="chip person">Risk officer</p><p class="small">Accepts or dismisses. A dismissed look-alike becomes a label, so it stops being flagged every day.</p></div>
+</div>
+<div class="io">
+<div class="io-box"><p class="plabel">CONTEXT</p><p class="small ink">A small subgraph per alert, not the whole history</p></div>
+<div class="io-box"><p class="plabel">FAR-APART EVENTS</p><p class="small ink">Edges never age out of view</p></div>
+<div class="io-box"><p class="plabel">ARITHMETIC</p><p class="small ink">Exposure and limits computed in code</p></div>
+</div>
+<p class="pnum"></p>
+<aside>Here is how one cycle would run. Step 1: the desk agent still reads documents, but instead of writing prose it extracts facts, such as Brannock being a subsidiary of Cairnmore; changes in the books arrive as structured rows anyway. Step 2: code resolves every name against the entity master and an outside registry, merges aliases, and writes edges with their source and date. Step 3: for every node that changed, code looks two or three hops around it and runs the seven pattern queries, using MCP tools to sum exposure by group and check limits exactly. Step 4: only when a query matches does the master agent get involved, and it sees just that small subgraph plus the source documents, so its job is to explain and cite, not to search a huge file. Step 5: a risk officer accepts or dismisses the alert, and dismissals become labels, which is how we would stop the look-alike name being flagged on 47 of 49 days. The three boxes at the bottom map straight onto the limitations: context stays small, links never fade with distance, and the arithmetic is done in code.</aside>
+</section>

@@ -1,0 +1,27 @@
+<section id="a-test">
+<p class="eyebrow">RESULTS · REAL RUN</p>
+<h2>Replay 60 days, score against an answer key</h2>
+<div class="two">
+<div class="col" style="width:1120px; gap:14px">
+<table style="font-size:24px">
+<tr><th style="width:6%">#</th><th style="width:52%">Hidden cross-desk problem</th><th style="width:12%">Pattern</th><th style="width:15%">In file from</th><th style="width:15%">Caught</th></tr>
+<tr><td>F1</td><td>Bank lends to Verdant, its fund’s originator</td><td>1, 6</td><td>Day 12</td><td class="got">Day 12 ✓</td></tr>
+<tr><td>F2</td><td>Kestrel hidden behind five names</td><td>1</td><td>Day 0</td><td class="got">Day 0 ✓</td></tr>
+<tr><td>F3</td><td>Kestrel hedge sold by an Orion company</td><td>3, 5</td><td>Day 8</td><td class="got">Day 8 ✓</td></tr>
+<tr><td>F4</td><td>Treasury backstops the bank’s own fund</td><td>6</td><td>Day 0</td><td class="got">Day 0 ✓</td></tr>
+<tr><td>F5</td><td>Redemptions and line draws land together</td><td>4</td><td>Day 45</td><td class="got">Day 45 ✓</td></tr>
+<tr><td>F6</td><td>Lending doubts Verdant, fund keeps buying</td><td>7</td><td>Day 12</td><td class="got">Day 12 ✓</td></tr>
+<tr><td>F7</td><td>Orion insures $1.27bn across desks</td><td>1, 2</td><td>Day 0</td><td class="got">Day 0 ✓</td></tr>
+<tr class="stress"><td>F8*</td><td>Brannock loan + Cairnmore stake: one group</td><td>1</td><td>Day 50</td><td class="missed">Missed ✗</td></tr>
+</table>
+<p class="small muted">* Stress test added after the main run. Cairnmore owns Brannock, but only the bank’s entity data says so, and no desk agent reads it. Master agent: Claude Opus 5.5, a fresh subagent at 16:00 each day (49 checkpoints).</p>
+</div>
+<div class="colgrow" style="gap:14px">
+<div class="card"><h3>Caught</h3><p class="big">7 / 8</p><p class="small">all 7 original; F8 is a stress test (new scenario)</p></div>
+<div class="card"><h3>Delay</h3><p class="big">0 days</p><p class="small">first 16:00 checkpoint after the evidence</p></div>
+<div class="card"><h3>False alarms</h3><p class="big warn">&nbsp;&nbsp;&nbsp;&nbsp;47&nbsp;</p><p class="small">one look-alike (Atlas), re-flagged daily, mostly rated low</p></div>
+</div>
+</div>
+<p class="pnum"></p>
+<aside>Here is the real run. We replayed Larkspur Bank, our synthetic bank: four desks, 60 business days, 18 documents, modelled on Greensill and Credit Suisse with fictional names. For the master agent we used Claude Opus 5.5. Every day at 16:00 a fresh agent read only the master prompt and that day's knowledge.md, then answered. That is 49 checkpoints, from day 0 to day 55. It caught all seven original problems, each at the first checkpoint after its evidence reached the file. F8 is a stress test we added after that run, to probe a known blind spot. On day 50 the lending desk lends 180 million to Brannock Holdings, and the equity fund buys 200 million of Cairnmore Resources. Cairnmore owns Brannock, so together that is 380 million to one group across two desks. Both desks reported their positions. But the ownership link lives only in the bank's entity data, and no desk agent reads it. Across six checkpoints, no answer even mentioned Brannock or Cairnmore. The lesson: the master can only find what reaches knowledge.md. The fix is the entity data on our sources slide, or the code-based CROSS version, which resolves names against the entity master. The other weakness is false alarms, and they are really one alarm. Atlas Microsystems has a 160 million loan and about 212 million in the client equity fund, but weighted that is about 122 million, below the firm's 150 million limit, so the answer key counts it as a look-alike. The agent flagged it on 47 of 49 days, mostly as low severity, because the prompt says to report every risk it sees, not only new ones, and it was never given the firm's limits. Halden also came up, but only bundled with real findings, so the scorer did not count it. Caveats: we asked once a day, not every 30 minutes, and this is one run on one synthetic bank.</aside>
+</section>

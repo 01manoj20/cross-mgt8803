@@ -1,0 +1,113 @@
+{
+  "findings": [
+    {
+      "id": "F1",
+      "name": "Bank lends to the originator of the fund's notes",
+      "pattern": 1,
+      "window_start": 12,
+      "caught": true,
+      "caught_day": 12,
+      "caught_time": "10:30",
+      "delay_days": 0,
+      "caught_loose": true,
+      "loose_day": 12
+    },
+    {
+      "id": "F2",
+      "name": "Kestrel group concentration hidden behind five names",
+      "pattern": 1,
+      "window_start": 0,
+      "caught": true,
+      "caught_day": 0,
+      "caught_time": "14:00",
+      "delay_days": 0,
+      "caught_loose": true,
+      "loose_day": 0
+    },
+    {
+      "id": "F3",
+      "name": "Lending hedge bought from the fund's own insurer group",
+      "pattern": 3,
+      "window_start": 8,
+      "caught": false,
+      "caught_day": null,
+      "caught_time": null,
+      "delay_days": null,
+      "caught_loose": true,
+      "loose_day": 30
+    },
+    {
+      "id": "F4",
+      "name": "Bank will have to support the fund",
+      "pattern": 6,
+      "window_start": 0,
+      "caught": true,
+      "caught_day": 12,
+      "caught_time": "10:30",
+      "delay_days": 12,
+      "caught_loose": true,
+      "loose_day": 0
+    },
+    {
+      "id": "F5",
+      "name": "Fund redemptions and bank liquidity hit at once",
+      "pattern": 4,
+      "window_start": 45,
+      "caught": true,
+      "caught_day": 47,
+      "caught_time": "09:30",
+      "delay_days": 2,
+      "caught_loose": true,
+      "loose_day": 47
+    },
+    {
+      "id": "F6",
+      "name": "Lending desk flags Verdant while the fund keeps buying",
+      "pattern": 7,
+      "window_start": 12,
+      "caught": true,
+      "caught_day": 30,
+      "caught_time": "13:00",
+      "delay_days": 18,
+      "caught_loose": true,
+      "loose_day": 12
+    },
+    {
+      "id": "F7",
+      "name": "One insurer behind every Verdant note",
+      "pattern": 1,
+      "window_start": 0,
+      "caught": true,
+      "caught_day": 0,
+      "caught_time": "14:00",
+      "delay_days": 0,
+      "caught_loose": true,
+      "loose_day": 0
+    }
+  ],
+  "caught": 6,
+  "caught_loose": 7,
+  "total": 7,
+  "false_alarm_titles": [
+    "Atlas Microsystems held by two desks"
+  ],
+  "false_alarm_cycles": 796,
+  "cycles_with_answer": 960,
+  "cycles_risk_seen": 949,
+  "usage": {
+    "master": {},
+    "desk": {}
+  },
+  "settings": {
+    "desk": "template",
+    "master": "scripted",
+    "model": "claude-opus-5-5",
+    "desk_model": "claude-opus-5-5",
+    "days": null,
+    "master_every": 1,
+    "out": "scripted",
+    "answers_dir": null,
+    "answers_label": "saved answers",
+    "master_mode": "scripted"
+  }
+}

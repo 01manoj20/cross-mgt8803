@@ -1,0 +1,14 @@
+<section id="f-improve">
+<p class="eyebrow">IMPROVEMENTS</p>
+<h2>From a shared notebook to a firm-wide risk system</h2>
+<table style="font-size:26px">
+<tr><th style="width:24%">Limitation</th><th style="width:30%">Naive agents today</th><th style="width:46%">Suggested fix</th></tr>
+<tr><td>Missing links</td><td>Only what desks write</td><td>Entity metadata: every name resolved against the entity master and a registry</td></tr>
+<tr><td>Far-apart events</td><td>Model must spot both in one file</td><td>Graph-based architecture: facts linked by company, not by position in a file</td></tr>
+<tr><td>Context length</td><td>Whole file re-read every cycle</td><td>Retrieval: a store of records; only today’s changes and what they touch</td></tr>
+<tr><td>Arithmetic</td><td>Done by the model</td><td>MCP tools that compute exposures and limits in code</td></tr>
+</table>
+<p class="small muted" style="margin-top:24px">Much of this exists in the code-based CROSS pipeline we built alongside. Next: score it on the same answer key, F8 included, and compare.</p>
+<p class="pnum"></p>
+<aside>Putting the four fixes together turns a shared notebook into a firm-wide risk system. Entity metadata means every company name is resolved to one group before anything is written, so links like Brannock and Cairnmore are explicit. A graph-based architecture stores companies, positions and documents as nodes with ownership, insurance, lending and hedging as edges, so facts meet by company however far apart they were written. Retrieval replaces the ever-growing file: the history lives in a store, and each cycle the model sees only what changed and the records it touches. And MCP tools do the arithmetic in code, so exposures and limit checks are exact and repeatable, and the model's job shrinks to reading documents and explaining the risk. Much of this already exists in the code-based CROSS pipeline we built alongside the agents. The next step is to score that pipeline on the same answer key, F8 included, and compare misses side by side.</aside>
+</section>

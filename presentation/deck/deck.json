@@ -1,0 +1,73 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-03T12:17:43Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "MGT 8803 Final: CROSS",
+ "cover": "f01",
+ "order": [
+  "f01",
+  "f02",
+  "f03",
+  "f04",
+  "f05",
+  "f06",
+  "f07",
+  "a-arch",
+  "a-standard",
+  "a-knowledge",
+  "a-test",
+  "f-limits",
+  "f-limits2",
+  "f-improve",
+  "f-thanks",
+  "x-app",
+  "x-master1",
+  "x-master2",
+  "x-desk",
+  "x-graph1",
+  "x-graph2",
+  "x-graph3"
+ ],
+ "sections": {
+  "s1": {
+   "description": "The problem: why every desk passed and the firm failed",
+   "start": "f01"
+  },
+  "s2": {
+   "description": "Our methodology: desk agents, knowledge.md and a master agent",
+   "start": "a-arch"
+  },
+  "s3": {
+   "description": "Results, limitations and improvements",
+   "start": "a-test"
+  },
+  "s4": {
+   "description": "Appendix: the agents' prompts and a graph-based design brainstorm",
+   "start": "x-app"
+  }
+ },
+ "faces": {
+  "newsreader": {
+   "family": "Newsreader",
+   "href": "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

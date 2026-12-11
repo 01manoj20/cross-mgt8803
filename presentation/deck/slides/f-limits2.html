@@ -1,0 +1,30 @@
+<section id="f-limits2">
+<p class="eyebrow">LIMITATIONS 3–4 · WHAT BREAKS AT SCALE</p>
+<h2>Long context and in-model arithmetic don’t scale</h2>
+<div class="lim">
+<div class="card">
+<h3>The file only grows: context length</h3>
+<p class="k">WHAT HAPPENS</p>
+<p class="t">knowledge.md is append-only and re-read in full every cycle, so cost and latency rise daily until it no longer fits.</p>
+<div class="stats3">
+<div class="s"><p class="n">~8k</p><p class="l">tokens, our 60 days</p></div>
+<div class="s"><p class="n">~51k</p><p class="l">new tokens a day, 40 desks*</p></div>
+<div class="s"><p class="n warn">~20 days</p><p class="l">to fill 1M tokens*</p></div>
+</div>
+<p class="k fix">FIX · RETRIEVE, DON’T RE-READ</p>
+<p class="t">Keep history in a store; send only today’s changes and the records they touch.</p>
+</div>
+<div class="card">
+<h3>The model does the maths</h3>
+<p class="k">WHAT HAPPENS</p>
+<p class="t">Summing one group across five names, two desks and several roles is left to the model. A wrong sum gives a wrong verdict, and reruns can differ.</p>
+<p class="k">IN OUR RUN</p>
+<p class="t">Every group total in an answer is the model’s own arithmetic; nothing checks it.</p>
+<p class="k fix">FIX · MCP TOOLS</p>
+<p class="t">Expose tools over the Model Context Protocol (group exposure, limit check, entity lookup) that compute in code; the agent calls them and cites the result.</p>
+</div>
+</div>
+<p class="small muted" style="margin-top:20px">* Estimate: 40 desks × 16 cycles × ~80 tokens per entry.</p>
+<p class="pnum"></p>
+<aside>Limitations three and four are about scale. Three: the file only grows, so context length becomes the bottleneck. knowledge.md is append-only, and the master agent re-reads all of it every cycle. In our replay it reached about 8,000 tokens over 60 days; that is measured. A bank with 40 desks would add roughly 51,000 tokens a day: 40 desks, 16 cycles a day, about 80 tokens an entry. That is an estimate. At that rate a 1-million-token context is full in about 20 days, and long before that, every read costs more and takes longer, and models attend less reliably to facts buried in the middle of long inputs. The fix is to stop re-reading: keep the full history in a store and send the model only today's changes plus the stored records they touch. Four: the model does the maths. Adding up one corporate group across five names, two desks and several roles is left to the language model. If the sum is wrong, the verdict is wrong, and two runs on the same file can give different numbers, which is hard to audit. In our run every group total the agent quoted was its own arithmetic, and nothing checked it. The fix is tools. Through the Model Context Protocol, MCP, we give the agent tools such as group exposure, limit check and entity lookup. They compute in code against the bank's systems, so the same input always gives the same number, and the agent calls them and cites the result instead of doing sums in its head.</aside>
+</section>

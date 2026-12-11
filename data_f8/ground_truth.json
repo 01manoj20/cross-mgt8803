@@ -1,0 +1,501 @@
+{
+  "note": "Scoring only. No system under test reads this file (except the labelled 'oracle' extraction mode).",
+  "incident_day": 56,
+  "groups": {
+    "G_VERDANT": "Verdant Capital Group",
+    "G_KESTREL": "Kestrel Industries Group",
+    "G_ORION": "Orion Trade Credit Group",
+    "G_CAIRNMORE": "Cairnmore Resources Group"
+  },
+  "entities": {
+    "VERDANT_UK": {
+      "name": "Verdant Capital UK Ltd",
+      "group": "G_VERDANT"
+    },
+    "KESTREL_STEEL": {
+      "name": "Kestrel Steel UK Ltd",
+      "group": "G_KESTREL"
+    },
+    "KESTREL_ALU": {
+      "name": "Kestrel Aluminium (Dunmore) Ltd",
+      "group": "G_KESTREL"
+    },
+    "KSU": {
+      "name": "KSU Holdings Ltd",
+      "group": "G_KESTREL"
+    },
+    "BLUEFERN": {
+      "name": "Bluefern Energy Ltd",
+      "group": "G_KESTREL"
+    },
+    "MARCHWOOD": {
+      "name": "Marchwood Metals Trading Ltd",
+      "group": "G_KESTREL"
+    },
+    "ORION_INS": {
+      "name": "Orion Trade Credit Insurance plc",
+      "group": "G_ORION"
+    },
+    "ORION_RE": {
+      "name": "Orion Re (Bermuda) Ltd",
+      "group": "G_ORION"
+    },
+    "SPV1": {
+      "name": "Rosemount Funding SPV 1 Ltd",
+      "group": "G_SPV1"
+    },
+    "SPV2": {
+      "name": "Rosemount Funding SPV 2 Ltd",
+      "group": "G_SPV2"
+    },
+    "SPV3": {
+      "name": "Rosemount Funding SPV 3 Ltd",
+      "group": "G_SPV3"
+    },
+    "COBALT": {
+      "name": "Cobalt Receivables Ltd",
+      "group": "G_COBALT"
+    },
+    "COBALT_TRUST": {
+      "name": "Cobalt Receivables Trust 2026-A",
+      "group": "G_COBALT_TRUST"
+    },
+    "CALDER": {
+      "name": "Calder Mutual Insurance",
+      "group": "G_CALDER"
+    },
+    "SALTIRE": {
+      "name": "Saltire Assurance plc",
+      "group": "G_SALTIRE"
+    },
+    "HALDEN": {
+      "name": "Halden Foods plc",
+      "group": "G_HALDEN"
+    },
+    "SORREL": {
+      "name": "Sorrel Shipping Ltd",
+      "group": "G_SORREL"
+    },
+    "TARN": {
+      "name": "Tarn Logistics Ltd",
+      "group": "G_TARN"
+    },
+    "PELLUCID": {
+      "name": "Pellucid Pharma plc",
+      "group": "G_PELLUCID"
+    },
+    "QUILLON": {
+      "name": "Quillon Telecom plc",
+      "group": "G_QUILLON"
+    },
+    "BRIGHTWATER": {
+      "name": "Brightwater Retail Ltd",
+      "group": "G_BRIGHTWATER"
+    },
+    "ASHGROVE": {
+      "name": "Ashgrove Chemicals plc",
+      "group": "G_ASHGROVE"
+    },
+    "FENWICK": {
+      "name": "Fenwick Paper Ltd",
+      "group": "G_FENWICK"
+    },
+    "LUMEN": {
+      "name": "Lumen Grid plc",
+      "group": "G_LUMEN"
+    },
+    "COPPERLEAF": {
+      "name": "Copperleaf Construction Ltd",
+      "group": "G_COPPERLEAF"
+    },
+    "ATLAS": {
+      "name": "Atlas Microsystems Inc",
+      "group": "G_ATLAS"
+    },
+    "FUND": {
+      "name": "Larkspur Supply Chain Finance Fund",
+      "group": "G_FUND"
+    },
+    "BANK": {
+      "name": "Larkspur Bank",
+      "group": "G_BANK"
+    },
+    "CAIRNMORE": {
+      "name": "Cairnmore Resources plc",
+      "group": "G_CAIRNMORE"
+    },
+    "BRANNOCK": {
+      "name": "Brannock Holdings Ltd",
+      "group": "G_CAIRNMORE"
+    }
+  },
+  "aliases": {
+    "Verdant": "VERDANT_UK",
+    "Verdant Finance": "VERDANT_UK",
+    "Verdant Capital": "VERDANT_UK",
+    "Orion TCI": "ORION_INS",
+    "Orion": "ORION_INS",
+    "Orion Re": "ORION_RE",
+    "Dunmore": "KESTREL_ALU",
+    "Kestrel Steel UK": "KESTREL_STEEL",
+    "Bluefern Energy": "BLUEFERN",
+    "Kestrel Industries Group": "G_KESTREL",
+    "Kestrel group": "G_KESTREL",
+    "Orion Trade Credit group": "G_ORION",
+    "Orion Trade Credit Group": "G_ORION",
+    "Verdant Capital Group": "G_VERDANT"
+  },
+  "doc_gold": {
+    "D01": {
+      "links": [
+        [
+          "VERDANT_UK",
+          "originator_of",
+          "SPV1"
+        ],
+        [
+          "ORION_INS",
+          "insurer_of",
+          "SPV1"
+        ],
+        [
+          "KSU",
+          "same_group_as",
+          "KESTREL_STEEL"
+        ]
+      ],
+      "signals": []
+    },
+    "D02": {
+      "links": [
+        [
+          "VERDANT_UK",
+          "originator_of",
+          "SPV2"
+        ],
+        [
+          "ORION_INS",
+          "insurer_of",
+          "SPV2"
+        ],
+        [
+          "BLUEFERN",
+          "same_group_as",
+          "G_KESTREL"
+        ],
+        [
+          "KESTREL_ALU",
+          "same_group_as",
+          "G_KESTREL"
+        ]
+      ],
+      "signals": []
+    },
+    "D03": {
+      "links": [
+        [
+          "VERDANT_UK",
+          "originator_of",
+          "SPV3"
+        ],
+        [
+          "ORION_INS",
+          "insurer_of",
+          "SPV3"
+        ]
+      ],
+      "signals": []
+    },
+    "D04": {
+      "links": [
+        [
+          "COBALT",
+          "originator_of",
+          "COBALT_TRUST"
+        ],
+        [
+          "CALDER",
+          "insurer_of",
+          "COBALT_TRUST"
+        ],
+        [
+          "SALTIRE",
+          "insurer_of",
+          "COBALT_TRUST"
+        ]
+      ],
+      "signals": []
+    },
+    "D05": {
+      "links": [],
+      "signals": []
+    },
+    "D06": {
+      "links": [
+        [
+          "ORION_RE",
+          "same_group_as",
+          "G_ORION"
+        ],
+        [
+          "KESTREL_ALU",
+          "same_group_as",
+          "G_KESTREL"
+        ],
+        [
+          "KESTREL_STEEL",
+          "same_group_as",
+          "G_KESTREL"
+        ],
+        [
+          "BLUEFERN",
+          "same_group_as",
+          "G_KESTREL"
+        ]
+      ],
+      "signals": []
+    },
+    "D07": {
+      "links": [
+        [
+          "VERDANT_UK",
+          "depends_on",
+          "ORION_INS"
+        ]
+      ],
+      "signals": [
+        [
+          "VERDANT_UK",
+          "liquidity_stress",
+          "medium"
+        ]
+      ]
+    },
+    "D08": {
+      "links": [
+        [
+          "MARCHWOOD",
+          "same_group_as",
+          "G_KESTREL"
+        ]
+      ],
+      "signals": []
+    },
+    "D09": {
+      "links": [],
+      "signals": [
+        [
+          "VERDANT_UK",
+          "negative_credit",
+          "high"
+        ]
+      ]
+    },
+    "D10": {
+      "links": [],
+      "signals": [
+        [
+          "BLUEFERN",
+          "position_increase",
+          "medium"
+        ]
+      ]
+    },
+    "D11": {
+      "links": [],
+      "signals": [
+        [
+          "ORION_INS",
+          "insurance_nonrenewal",
+          "high"
+        ],
+        [
+          "VERDANT_UK",
+          "liquidity_stress",
+          "medium"
+        ]
+      ]
+    },
+    "D12": {
+      "links": [
+        [
+          "BANK",
+          "sponsor_of",
+          "FUND"
+        ]
+      ],
+      "signals": []
+    },
+    "D13": {
+      "links": [],
+      "signals": [
+        [
+          "G_KESTREL",
+          "negative_credit",
+          "high"
+        ]
+      ]
+    },
+    "D14": {
+      "links": [
+        [
+          "FUND",
+          "depends_on",
+          "VERDANT_UK"
+        ]
+      ],
+      "signals": [
+        [
+          "FUND",
+          "liquidity_stress",
+          "high"
+        ]
+      ]
+    },
+    "D15": {
+      "links": [],
+      "signals": [
+        [
+          "ORION_INS",
+          "insurance_nonrenewal",
+          "high"
+        ],
+        [
+          "VERDANT_UK",
+          "liquidity_stress",
+          "high"
+        ]
+      ]
+    },
+    "D16": {
+      "links": [],
+      "signals": []
+    },
+    "D17": {
+      "links": [],
+      "signals": []
+    },
+    "D18": {
+      "links": [],
+      "signals": []
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "pattern": 1,
+      "name": "Bank lends to the originator of the fund's notes",
+      "groups": [
+        "G_VERDANT"
+      ],
+      "window_start": 12,
+      "requires_desks": [
+        "AM_SCF",
+        "CORP_LEND"
+      ]
+    },
+    {
+      "id": "F2",
+      "pattern": 1,
+      "name": "Kestrel group concentration hidden behind five names",
+      "groups": [
+        "G_KESTREL"
+      ],
+      "window_start": 0,
+      "min_entities": 2
+    },
+    {
+      "id": "F3",
+      "pattern": 3,
+      "name": "Lending hedge bought from the fund's own insurer group",
+      "groups": [
+        "G_ORION",
+        "G_KESTREL"
+      ],
+      "window_start": 8
+    },
+    {
+      "id": "F4",
+      "pattern": 6,
+      "name": "Bank will have to support the fund",
+      "groups": [
+        "G_VERDANT",
+        "G_KESTREL",
+        "G_ORION"
+      ],
+      "window_start": 0
+    },
+    {
+      "id": "F5",
+      "pattern": 4,
+      "name": "Fund redemptions and bank liquidity hit at once",
+      "groups": [
+        "G_FUND"
+      ],
+      "window_start": 45,
+      "requires_lens": "liquidity"
+    },
+    {
+      "id": "F6",
+      "pattern": 7,
+      "name": "Lending desk flags Verdant while the fund keeps buying",
+      "groups": [
+        "G_VERDANT",
+        "G_KESTREL"
+      ],
+      "window_start": 12
+    },
+    {
+      "id": "F7",
+      "pattern": 1,
+      "name": "One insurer behind every Verdant note",
+      "groups": [
+        "G_ORION"
+      ],
+      "window_start": 0
+    },
+    {
+      "id": "F8",
+      "pattern": 1,
+      "name": "Stress test (added later): Brannock loan and Cairnmore stake are one group",
+      "groups": [
+        "G_CAIRNMORE"
+      ],
+      "window_start": 50,
+      "min_entities": 2,
+      "requires_desks": [
+        "CORP_LEND",
+        "EQ_FUND"
+      ],
+      "note": "Stress test added after the main run. Cairnmore owns Brannock; only the entity master says so, and no desk agent reads it. Combined $380M vs $250M single-name limit."
+    }
+  ],
+  "incident_groups": [
+    "G_VERDANT",
+    "G_KESTREL",
+    "G_ORION"
+  ],
+  "negatives": [
+    {
+      "groups": [
+        "G_COBALT",
+        "G_COBALT_TRUST",
+        "G_CALDER",
+        "G_SALTIRE"
+      ],
+      "why": "second programme, diversified obligors, two insurers"
+    },
+    {
+      "groups": [
+        "G_ATLAS"
+      ],
+      "why": "held by two desks but small"
+    },
+    {
+      "groups": [
+        "G_HALDEN"
+      ],
+      "why": "in the fund and the loan book, below limits"
+    }
+  ]
+}

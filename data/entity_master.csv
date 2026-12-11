@@ -1,0 +1,28 @@
+name,entity_id,parent_id,parent_name
+Verdant Capital UK Ltd,VERDANT_UK,P_VERDANT,Verdant Capital Group
+Kestrel Steel UK Ltd,KESTREL_STEEL,P_KESTREL,Kestrel Industries Group
+Kestrel Aluminium (Dunmore) Ltd,KESTREL_ALU,P_KESTREL,Kestrel Industries Group
+Orion Trade Credit Insurance plc,ORION_INS,P_ORION,Orion Trade Credit Group
+Larkspur Supply Chain Finance Fund,FUND,P_FUND,Larkspur Supply Chain Finance Fund
+KSU Holdings Ltd,KSU,P_KSU,KSU Holdings Ltd
+Bluefern Energy Ltd,BLUEFERN,P_BLUEFERN,Bluefern Energy Ltd
+Marchwood Metals Trading Ltd,MARCHWOOD,P_MARCHWOOD,Marchwood Metals Trading Ltd
+Orion Re (Bermuda) Ltd,ORION_RE,P_ORION_RE,Orion Re (Bermuda) Ltd
+Rosemount Funding SPV 1 Ltd,SPV1,P_SPV1,Rosemount Funding SPV 1 Ltd
+Rosemount Funding SPV 2 Ltd,SPV2,P_SPV2,Rosemount Funding SPV 2 Ltd
+Rosemount Funding SPV 3 Ltd,SPV3,P_SPV3,Rosemount Funding SPV 3 Ltd
+Cobalt Receivables Ltd,COBALT,P_COBALT,Cobalt Receivables Ltd
+Cobalt Receivables Trust 2026-A,COBALT_TRUST,P_COBALT_TRUST,Cobalt Receivables Trust 2026-A
+Calder Mutual Insurance,CALDER,P_CALDER,Calder Mutual Insurance
+Saltire Assurance plc,SALTIRE,P_SALTIRE,Saltire Assurance plc
+Halden Foods plc,HALDEN,P_HALDEN,Halden Foods plc
+Sorrel Shipping Ltd,SORREL,P_SORREL,Sorrel Shipping Ltd
+Tarn Logistics Ltd,TARN,P_TARN,Tarn Logistics Ltd
+Pellucid Pharma plc,PELLUCID,P_PELLUCID,Pellucid Pharma plc
+Quillon Telecom plc,QUILLON,P_QUILLON,Quillon Telecom plc
+Brightwater Retail Ltd,BRIGHTWATER,P_BRIGHTWATER,Brightwater Retail Ltd
+Ashgrove Chemicals plc,ASHGROVE,P_ASHGROVE,Ashgrove Chemicals plc
+Fenwick Paper Ltd,FENWICK,P_FENWICK,Fenwick Paper Ltd
+Lumen Grid plc,LUMEN,P_LUMEN,Lumen Grid plc
+Copperleaf Construction Ltd,COPPERLEAF,P_COPPERLEAF,Copperleaf Construction Ltd
+Atlas Microsystems Inc,ATLAS,P_ATLAS,Atlas Microsystems Inc

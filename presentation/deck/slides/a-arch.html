@@ -1,0 +1,55 @@
+<section id="a-arch">
+<p class="eyebrow">OUR METHODOLOGY · ARCHITECTURE</p>
+<h2>Four desk agents, one file, one master agent</h2>
+<!-- D1 0,0  D2 428,0  D3 856,0  D4 1284,0 (380x150, bottom-centre x190/618/1046/1474 y150)  K 0,250,1664,120 (top y250, bottom-centre 832,370)  M 428,470,808,160 (top 832,470; right 1236,550)  O 1284,470,380,160 (left 1284,550) -->
+<div class="host" style="height:640px">
+<div class="node ref" style="left:0px; top:0px; width:380px; height:150px">
+<p class="label" style="color:#2E5E95">DESK AGENT</p>
+<h3>Supply-chain fund</h3>
+<p class="small">notes, flows, memos</p>
+</div>
+<div class="node ref" style="left:428px; top:0px; width:380px; height:150px">
+<p class="label" style="color:#2E5E95">DESK AGENT</p>
+<h3>Corporate lending</h3>
+<p class="small">loans, hedges, credit memos</p>
+</div>
+<div class="node ref" style="left:856px; top:0px; width:380px; height:150px">
+<p class="label" style="color:#2E5E95">DESK AGENT</p>
+<h3>Equity fund</h3>
+<p class="small">holdings, trades, research</p>
+</div>
+<div class="node ref" style="left:1284px; top:0px; width:380px; height:150px">
+<p class="label" style="color:#2E5E95">DESK AGENT</p>
+<h3>Treasury</h3>
+<p class="small">liquidity, funding, flows</p>
+</div>
+<div class="node night" style="left:0px; top:250px; width:1664px; height:120px; justify-content:center; padding:18px 32px">
+<p class="mid light mono" style="font-size:40px">knowledge.md</p>
+<p class="small light">One shared file. Each desk appends a standard entry every 30 minutes; nothing is ever deleted.</p>
+</div>
+<div class="node hot" style="left:428px; top:470px; width:808px; height:160px; padding:18px 26px">
+<p class="label">MASTER AGENT</p>
+<h3>Reads the whole file plus the 7-pattern prompt</h3>
+<p class="small">Answers every 30 minutes: is a cross-desk risk visible? Which pattern, desks and entries?</p>
+</div>
+<div class="node" style="left:1284px; top:470px; width:380px; height:160px; padding:18px 24px">
+<p class="label" style="color:#1B2A41">RISK OFFICER</p>
+<h3>Alert with evidence</h3>
+<p class="small">or “nothing seen”</p>
+</div>
+<x-connector x1="190" y1="150" x2="190" y2="250" style="color:#2E5E95; border-width:3px"></x-connector>
+<x-connector x1="618" y1="150" x2="618" y2="250" style="color:#2E5E95; border-width:3px"></x-connector>
+<x-connector x1="1046" y1="150" x2="1046" y2="250" style="color:#2E5E95; border-width:3px"></x-connector>
+<x-connector x1="1474" y1="150" x2="1474" y2="250" style="color:#2E5E95; border-width:3px"></x-connector>
+<x-connector x1="832" y1="370" x2="832" y2="470" style="color:#B4471B; border-width:4px"></x-connector>
+<x-connector x1="1236" y1="550" x2="1284" y2="550" style="color:#1B2A41; border-width:3px"></x-connector>
+<p class="pin t-ref" style="left:206px; top:184px; width:210px">append entry</p>
+<p class="pin t-doc" style="left:850px; top:404px; width:200px">reads all of it</p>
+<div class="pin" style="left:0px; top:490px; width:380px; display:flex; flex-direction:column; gap:4px">
+<p class="mid">every 30 min</p>
+<p class="small">08:00 to 16:00, each business day</p>
+</div>
+</div>
+<p class="pnum"></p>
+<aside>Here is the whole system. Top row: one agent per arm of the bank, the supply-chain finance fund, corporate lending, the equity fund and treasury. Each one only sees its own desk: its positions and trades, its limit usage, and the documents that reach it, like memos, term sheets, emails and news. Every 30 minutes it appends one entry, in a standard format, to a shared file called knowledge.md. The file is the only thing the desks share, and it only grows. Bottom: the master agent. Every 30 minutes it reads the whole file together with a fixed prompt describing our seven cross-desk failure patterns, and it answers: do I see a cross-desk risk right now, and if so, which pattern, which desks, and which entries in the file prove it. That goes to the risk officer, who decides what to do. People make the decisions; the agents only surface what no single desk can see.</aside>
+</section>

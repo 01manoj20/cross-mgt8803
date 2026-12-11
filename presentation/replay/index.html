@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROSS agent replay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE work: a risk-control console replaying 60 days of a bank, 30 minutes at a time
+   IDEA a control-room replay desk: a clock, a tape of desk entries, one alarm readout
+   PICTURE knowledge.md growing live beside the master agent's verdict, driven by a 60-day timeline
+   COLOUR steel panel ground, black ink, white panels, alarm red for risk only; four quiet desk hues
+   TYPE Inter Tight 600 for readouts and titles, Inter for text, JetBrains Mono for the file
+   LAYOUT laptop: transport + timeline across, then desks | file | verdict (40%); phone: verdict, file, desks */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#1f2428);--ink:light-dark(#0b0d0f,#e9edf0);--mute:light-dark(#56606a,#9aa4ad);--line:light-dark(#b9c2c9,#343b41);--red:#e8251a;--redbg:light-dark(#fde6e4,#3a1c1a);--file:light-dark(#f6f8f9,#121518);--hl:light-dark(#fff1c2,#4a3d12);
+--scf:#2f6fb3;--lend:#8a5a2b;--eq:#1f8a8a;--tre:#6b6f2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.ro{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:17px;margin:0}
+.wrap{max-width:1440px;margin:0 auto;padding:18px max(2.4vw,16px) 40px}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.top p{margin:6px 0 0;color:var(--mute);max-width:68ch}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:8px 12px;font-size:13px;max-width:440px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.clock{font-size:clamp(24px,3vw,34px);line-height:1;margin-right:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock small{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-top:4px}
+button,select{font:500 14px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button.play{background:var(--ink);color:var(--panel);border-color:var(--ink);min-width:84px}
+label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.tl{position:relative;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px 4px}
+.tl svg{display:block;width:100%;height:78px}
+.tl input{position:absolute;left:12px;right:12px;top:8px;width:calc(100% - 24px);height:56px;opacity:0;cursor:pointer;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--mute);padding:2px 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,40%);gap:12px;margin-top:12px;align-items:stretch}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.pane .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pane .hd span{font-size:12px;color:var(--mute);white-space:nowrap}
+.desk{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:8px 10px;transition:background .3s}
+.desk b{display:block;font-size:14px}.desk span{font-size:12px;color:var(--mute)}
+.desk.on{background:color-mix(in srgb,var(--c) 16%,transparent)}
+.meter{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.meter .ro{font-size:28px;line-height:1}.meter span{font-size:12px;color:var(--mute)}
+.file{background:var(--file);border:1px solid var(--line);border-radius:8px;height:560px;overflow:auto;padding:4px 10px;font:12.5px/1.45 "JetBrains Mono",Menlo,monospace}
+.entry{border-bottom:1px dashed var(--line);padding:6px 0 7px;white-space:pre-wrap;overflow-wrap:anywhere}
+.entry .h{font-weight:600;color:var(--c)}
+.entry.new{background:var(--hl);margin:0 -10px;padding-left:10px;padding-right:10px}
+.entry.ev{outline:2px solid var(--red);outline-offset:-2px;margin:0 -10px;padding-left:10px;padding-right:10px}
+.empty{color:var(--mute);padding:20px 4px;font-family:Inter,sans-serif}
+.verdict{border-radius:8px;padding:12px 14px;background:var(--bg)}
+.verdict.risk{background:var(--redbg)}
+.verdict .ro{font-size:clamp(26px,2.8vw,34px);line-height:1.05}
+.verdict.risk .ro{color:var(--red)}
+.verdict p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.risks{display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:470px}
+.risk{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.risk.fresh{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.risk h3{font-size:15px;margin:0 0 4px;line-height:1.25}
+.risk p{margin:3px 0;font-size:13px}
+.tag{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 4px 2px 0;white-space:nowrap}
+.tag.newt{background:var(--red);color:#fff;border-color:var(--red)}
+.chip{font:600 12px "JetBrains Mono",monospace;background:transparent;min-height:28px;padding:0 8px;margin:2px 4px 2px 0;border-radius:6px}
+.lower{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:600}
+td.st{white-space:nowrap;font-weight:600}
+.ok{color:light-dark(#0f7a3d,#5fd08e)}.miss{color:var(--red)}.wait{color:var(--mute);font-weight:500}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px Inter,sans-serif;fill:var(--mute)}
+.small{font-size:12.5px;color:var(--mute);margin:0}
+.scroll{overflow-x:auto}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid .desks{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.grid .desks .desk{flex:1 1 140px}.meter{margin-top:0;border-top:0;padding-top:0}.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.grid .master{order:-1}.file{height:420px}.risks{max-height:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}}
+@media(prefers-reduced-motion:reduce){.desk{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>knowledge.md, 30 minutes at a time</h1>
+      <p>Four desk agents append standard entries to one shared file; every cycle the master agent reads all of it and says whether it sees a cross-desk risk. Replay of our 60-day Greensill-style scenario at Larkspur Bank (fictional).</p>
+    </div>
+    <div class="note" id="note">Loading replay…</div>
+  </div>
+
+  <div class="bar" role="group" aria-label="Replay controls">
+    <div class="clock ro" id="clock">Day 0 · 08:30<small>&nbsp;</small></div>
+    <button class="play" id="play">Play</button>
+    <button id="back" aria-label="Back one cycle">◀ 30 min</button>
+    <button id="fwd" aria-label="Forward one cycle">30 min ▶</button>
+    <button id="nextE">Next entry</button>
+    <button id="nextR">Next new risk</button>
+    <select id="speed" aria-label="Speed"><option value="1">1 cycle/s</option><option value="3" selected>3 cycles/s</option><option value="8">8 cycles/s</option><option value="24">24 cycles/s</option></select>
+    <label class="chk"><input type="checkbox" id="skip" checked> Skip quiet cycles</label>
+  </div>
+
+  <div class="tl">
+    <svg id="tl" aria-hidden="true"></svg>
+    <input type="range" id="seek" min="0" max="959" value="0" aria-label="Replay position">
+    <div class="legend"><span><i style="background:var(--scf)"></i>Fund</span><span><i style="background:var(--lend)"></i>Lending</span><span><i style="background:var(--eq)"></i>Equity</span><span><i style="background:var(--tre)"></i>Treasury</span><span><i style="background:var(--red)"></i>New risk raised</span><span>▲ answer key: finding becomes visible</span><span>┃ day 56: fund suspended</span></div>
+  </div>
+
+  <div class="grid">
+    <section class="pane desks" id="desks" aria-label="Desk agents">
+      <div class="hd"><h2>Desk agents</h2></div>
+    </section>
+    <section class="pane" aria-label="knowledge.md">
+      <div class="hd"><h2>knowledge.md</h2><span id="fileInfo"></span></div>
+      <div class="file" id="file" tabindex="0"></div>
+    </section>
+    <section class="pane master" aria-label="Master agent">
+      <div class="hd"><h2>Master agent</h2><span id="askedAt"></span></div>
+      <div class="verdict" id="verdict"><div class="ro">—</div></div>
+      <div class="risks" id="risks"></div>
+    </section>
+  </div>
+
+  <div class="lower">
+    <section class="pane">
+      <div class="hd"><h2>Scorecard against the answer key</h2><span id="scoreSum"></span></div>
+      <div class="scroll"><table class="stack" id="score"></table></div>
+      <p class="small" id="fa"></p>
+    </section>
+    <section class="pane">
+      <div class="hd"><h2>knowledge.md only grows</h2><span id="tokNow"></span></div>
+      <div class="fig"><svg id="grow" aria-label="Tokens in knowledge.md by day"></svg></div>
+      <p class="small">Estimated tokens the master agent re-reads every cycle (about 4 characters a token).</p>
+    </section>
+  </div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DESKS = {AM_SCF:["Supply-chain fund","--scf"], CORP_LEND:["Corporate lending","--lend"], EQ_FUND:["Equity fund","--eq"], TREASURY:["Treasury","--tre"]};
+const PAT = {1:"Same counterparty",2:"Same risk factor",3:"Hedge becomes risk",4:"Liquidity at once",5:"Wrong-way risk",6:"Parent steps in",7:"Contradicting signals"};
+const SLOTS = []; for (let h = 8; h <= 16; h++) for (const m of [0, 30]) SLOTS.push(String(h).padStart(2,"0")+":"+(m?"30":"00"));
+SLOTS.shift(); SLOTS.pop();
+let D, N, pos = 0, timer = null, rendered = 0, evSel = new Set(), full = false;
+let byCycle = [], askAt = [], firstRisk = [], tokByDay = [], dateOf = {};
+
+const ansAt = c => { let lo = 0, hi = D.asks.length - 1, best = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (D.asks[m].cycle <= c) { best = m; lo = m + 1; } else hi = m - 1; } return best; };
+const label = c => "Day " + Math.floor(c / 16) + " · " + SLOTS[c % 16];
+const tokensUpTo = c => { let ch = 0; for (const e of D.entries) { if (e.cycle > c) break; ch += e.md.length; } return Math.round(ch / 4); };
+
+function init(data) {
+  D = data; N = data.meta.cycles;
+  $("seek").max = N - 1;
+  for (const [d, dt] of D.dates) dateOf[d] = dt;
+  byCycle = Array.from({length: N}, () => []);
+  for (const e of D.entries) byCycle[e.cycle].push(e);
+  const seen = new Set();
+  for (const a of D.asks) for (const r of a.answer.risks) if (!seen.has(r.title)) { seen.add(r.title); firstRisk.push({cycle: a.cycle, title: r.title}); }
+  const days = N / 16; let ch = 0, k = 0;
+  for (let d = 0; d < days; d++) { while (k < D.entries.length && D.entries[k].day <= d) ch += D.entries[k++].md.length; tokByDay.push(Math.round(ch / 4)); }
+  $("note").innerHTML = D.meta.scripted
+    ? "<b>Entries are real</b> (template desk agents). <b>Master answers are scripted examples</b>, not a model run; they will be replaced by a Claude run."
+    : "<b>Real run.</b> Desk agents: " + esc(D.meta.desk) + ". Master agent: " + esc(D.meta.model || D.meta.master) + ".";
+  $("desks").insertAdjacentHTML("beforeend", Object.entries(DESKS).map(([k, [n, c]]) =>
+    `<div class="desk" id="d-${k}" style="--c:var(${c})"><b>${n}</b><span id="ds-${k}">—</span></div>`).join("") +
+    `<div class="meter"><div class="ro" id="mEntries">0</div><span>entries · <span id="mTok">0</span> tokens</span></div>`);
+  drawTimeline(); new ResizeObserver(drawTimeline).observe($("tl"));
+  new ResizeObserver(drawGrow).observe($("grow"));
+  const start = D.entries.find(e => e.desk === "CORP_LEND" && e.md.includes("NEW loan to Verdant"));
+  seek(start ? start.cycle : 0);
+}
+
+function drawTimeline() {
+  const s = $("tl"), W = s.clientWidth, H = 78, days = N / 16, x = c => (c + .5) / N * W;
+  let g = "";
+  for (let d = 0; d < days; d++) g += `<rect x="${d / days * W + .5}" y="18" width="${Math.max(1, W / days - 1)}" height="34" fill="var(--bg)"/>`;
+  for (const e of D.entries) g += `<rect x="${x(e.cycle) - 1}" y="${18 + Object.keys(DESKS).indexOf(e.desk) * 8.5}" width="2.5" height="7" fill="var(${DESKS[e.desk][1]})"/>`;
+  for (const r of firstRisk) g += `<rect x="${x(r.cycle) - 1.5}" y="12" width="3" height="46" fill="var(--red)"/>`;
+  for (const f of D.findings) g += `<path d="M${x(f.window_start * 16) - 5} 70 l5 -8 l5 8z" fill="var(--ink)"><title>${esc(f.id)} visible from day ${f.window_start}</title></path>`;
+  g += `<rect x="${x(56 * 16) - 1}" y="8" width="2" height="54" fill="var(--ink)"/>`;
+  const step = W < 520 ? 20 : 10;
+  for (let d = 0; d <= days; d += step) g += `<text x="${Math.min(W - 44, d / days * W + 2)}" y="10">day ${d}</text>`;
+  g += `<rect id="ph" x="${x(pos) - 1.5}" y="4" width="3" height="66" fill="var(--ink)" opacity=".85"/>`;
+  s.innerHTML = g;
+}
+
+function drawGrow() {
+  const s = $("grow"), W = s.clientWidth, H = s.clientHeight, L = 46, R = 12, T = 12, B = 26;
+  const max = Math.max(...tokByDay, 1), top = Math.ceil(max / 4000) * 4000, days = tokByDay.length;
+  const x = d => L + d / (days - 1) * (W - L - R), y = v => T + (1 - v / top) * (H - T - B);
+  const day = Math.floor(pos / 16);
+  let g = "";
+  for (let v = 0; v <= top; v += top / 4) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${(v / 1000).toFixed(0)}k</text>`;
+  for (let d = 0; d < days; d += W < 520 ? 20 : 10) g += `<text x="${x(d)}" y="${H - 6}" text-anchor="middle">day ${d}</text>`;
+  const pts = tokByDay.map((v, d) => `${x(d)},${y(v)}`).join(" ");
+  const past = tokByDay.slice(0, day + 1).map((v, d) => `${x(d)},${y(v)}`).join(" ");
+  g += `<polyline points="${pts}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+  g += `<polygon points="${x(0)},${y(0)} ${past} ${x(day)},${y(0)}" fill="color-mix(in srgb,var(--ink) 14%,transparent)"/>`;
+  g += `<polyline points="${past}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  g += `<circle cx="${x(day)}" cy="${y(tokByDay[day])}" r="4.5" fill="var(--red)"/>`;
+  s.innerHTML = g;
+}
+
+function entryHTML(e, fresh) {
+  const [h, ...rest] = e.md.split("\n");
+  return `<div class="entry${fresh ? " new" : ""}${evSel.has(e.id) ? " ev" : ""}" id="${esc(e.id)}" style="--c:var(${DESKS[e.desk][1]})"><span class="h">${esc(h)}</span>\n${esc(rest.join("\n"))}</div>`;
+}
+
+function renderFile(c, follow) {
+  const f = $("file"), upto = D.entries.filter(e => e.cycle <= c);
+  if (upto.length < rendered || full) { f.innerHTML = ""; rendered = 0; full = false; }
+  f.querySelectorAll(".entry.new").forEach(n => n.classList.remove("new"));
+  if (!upto.length) f.innerHTML = '<div class="empty">No entries yet. Desk agents write their first entries at 08:30 on day 0.</div>';
+  else { if (rendered === 0) f.innerHTML = ""; f.insertAdjacentHTML("beforeend", upto.slice(rendered).map(e => entryHTML(e, e.cycle === c)).join("")); }
+  rendered = upto.length;
+  if (follow) f.scrollTop = f.scrollHeight;
+  const tok = tokensUpTo(c);
+  $("fileInfo").textContent = `${upto.length} entries · ~${tok.toLocaleString()} tokens`;
+  $("mEntries").textContent = upto.length; $("mTok").textContent = tok.toLocaleString();
+  $("tokNow").textContent = `~${tok.toLocaleString()} tokens at ${label(c)}`;
+  for (const k of Object.keys(DESKS)) {
+    const mine = upto.filter(e => e.desk === k), last = mine[mine.length - 1];
+    $("d-" + k).classList.toggle("on", byCycle[c].some(e => e.desk === k));
+    $("ds-" + k).textContent = mine.length ? `${mine.length} ${mine.length === 1 ? "entry" : "entries"} · last ${last.id}, day ${last.day} ${last.time}` : "no entries yet";
+  }
+}
+
+function renderMaster(c) {
+  const i = ansAt(c);
+  if (i < 0) { $("verdict").className = "verdict"; $("verdict").innerHTML = '<div class="ro">Not asked yet</div><p>The master agent first runs once there is something in knowledge.md.</p>'; $("risks").innerHTML = ""; $("askedAt").textContent = ""; return; }
+  const a = D.asks[i], prev = i > 0 ? new Set(D.asks[i - 1].answer.risks.map(r => r.title)) : new Set();
+  const nEntries = D.entries.filter(e => e.cycle <= a.cycle).length;
+  $("askedAt").textContent = (a.cycle === c ? "answered this cycle" : "last answer " + label(a.cycle)) + ` · read ${nEntries} entries`;
+  const ans = a.answer, risk = ans.risk_seen;
+  $("verdict").className = "verdict" + (risk ? " risk" : "");
+  $("verdict").innerHTML = `<div class="ro">${risk ? "Risk seen: yes · " + ans.risks.length + " open" : "Nothing seen"}</div><p>${esc(ans.summary || "")}${a.cycle !== c ? " knowledge.md has not changed since, so the answer stands." : ""}</p>`;
+  $("risks").innerHTML = ans.risks.map(r => {
+    const fresh = a.cycle === c && !prev.has(r.title);
+    return `<article class="risk${fresh ? " fresh" : ""}"><h3>${fresh ? '<span class="tag newt">new</span>' : ""}${esc(r.title)}</h3>
+      <p>${r.patterns.map(p => `<span class="tag">${p} ${esc(PAT[p] || "")}</span>`).join("")}<span class="tag">${esc(r.severity || "")}</span></p>
+      <p><b>Companies:</b> ${esc(r.companies.join("; "))}</p><p><b>Desks:</b> ${esc(r.desks.join(", "))}</p>
+      <p><b>Why firm-level:</b> ${esc(r.why_firm_level)}</p>
+      <p><b>Evidence:</b> ${(r.evidence_valid || r.evidence).map(id => `<button class="chip" data-ev="${esc(id)}" data-set="${esc((r.evidence_valid || r.evidence).join(","))}">${esc(id)}</button>`).join("")} · <b>Owner:</b> ${esc(r.owner)}</p></article>`;
+  }).join("");
+}
+
+function renderScore(c) {
+  const rows = D.findings.map(f => {
+    const fc = f.caught ? f.caught_day * 16 + SLOTS.indexOf(f.caught_time) : null;
+    let st, cls;
+    if (c < f.window_start * 16) { st = "not visible yet"; cls = "wait"; }
+    else if (fc !== null && c >= fc) { st = `caught day ${f.caught_day} ${f.caught_time} (+${f.delay_days}d)`; cls = "ok"; }
+    else if (fc === null && c >= 56 * 16) { st = "missed"; cls = "miss"; }
+    else { st = "visible, not flagged"; cls = "wait"; }
+    return `<tr><td>${esc(f.id)}</td><td>${esc(f.name)}</td><td>${f.pattern} ${esc(PAT[f.pattern])}</td><td>day ${f.window_start}</td><td class="st ${cls}">${esc(st)}</td></tr>`;
+  });
+  $("score").innerHTML = `<thead><tr><th>#</th><th>Hidden cross-desk problem</th><th>Pattern</th><th>Visible from</th><th>Status at ${esc(label(c))}</th></tr></thead><tbody>${rows.join("")}</tbody>`;
+  const done = D.findings.filter(f => f.caught && c >= f.caught_day * 16 + SLOTS.indexOf(f.caught_time)).length;
+  $("scoreSum").textContent = `${done} of ${D.findings.length} caught so far`;
+  const fas = firstRisk.filter(r => r.cycle <= c && D.false_alarms.includes(r.title));
+  $("fa").textContent = fas.length ? "False alarm (look-alike): " + fas[0].title + (fas.length > 1 ? ` (and ${fas.length - 1} rewordings of it on later checkpoints)` : "") : "No false alarms so far.";
+}
+
+function seek(c, follow = true) {
+  pos = Math.max(0, Math.min(N - 1, c));
+  if (evSel.size) { evSel.clear(); full = true; }
+  $("seek").value = pos;
+  $("clock").innerHTML = `${label(pos)}<small>${esc(dateOf[Math.floor(pos / 16)] || "")} · cycle ${pos + 1} of ${N}</small>`;
+  renderFile(pos, follow); renderMaster(pos); renderScore(pos);
+  const ph = document.getElementById("ph"); if (ph) ph.setAttribute("x", (pos + .5) / N * $("tl").clientWidth - 1.5);
+  drawGrow();
+}
+
+const nextWhere = test => { for (let c = pos + 1; c < N; c++) if (test(c)) return c; return null; };
+function tick() {
+  const c = $("skip").checked ? nextWhere(c => byCycle[c].length) : (pos + 1 < N ? pos + 1 : null);
+  if (c === null) { stop(); return; }
+  seek(c);
+}
+function stop() { clearInterval(timer); timer = null; $("play").textContent = "Play"; }
+function play() { if (timer) return stop(); if (pos >= N - 1) seek(0); $("play").textContent = "Pause"; timer = setInterval(tick, 1000 / +$("speed").value); }
+
+$("play").onclick = play;
+$("speed").onchange = () => { if (timer) { stop(); play(); } };
+$("back").onclick = () => { stop(); seek(pos - 1); };
+$("fwd").onclick = () => { stop(); seek(pos + 1); };
+$("nextE").onclick = () => { stop(); const c = nextWhere(c => byCycle[c].length); if (c !== null) seek(c); };
+$("nextR").onclick = () => { stop(); const r = firstRisk.find(r => r.cycle > pos); if (r) seek(r.cycle); };
+$("seek").oninput = e => { stop(); seek(+e.target.value); };
+document.addEventListener("keydown", e => { if (e.target.closest("input,select,button")) return; if (e.key === " ") { e.preventDefault(); play(); } if (e.key === "ArrowRight") { stop(); seek(pos + 1); } if (e.key === "ArrowLeft") { stop(); seek(pos - 1); } });
+$("risks").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  evSel = new Set(b.dataset.set.split(",")); full = true; renderFile(pos, false);
+  const t = document.getElementById(b.dataset.ev); if (t) t.scrollIntoView({block: "center", behavior: "smooth"});
+});
+
+fetch("replay.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init)
+  .catch(err => { $("note").textContent = "Could not load replay.json (" + err.message + ")."; });
+}
+</script>
+</body>
+</html>
