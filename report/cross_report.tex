@@ -46,7 +46,8 @@
 \title{\textbf{CROSS: The Risk Between the Desks}\\[4pt]
 \large A naive multi-agent design for cross-desk risk oversight, and where it breaks}
 \author{Girish Kishore Kumar \and Grace Cao \and Harsit Mittal \and Manoj Malipeddi\\[6pt]
-\small MGT 8803: AI in Finance \quad$\cdot$\quad Final Project Report}
+\small MGT 8803: AI in Finance \quad$\cdot$\quad Final Project Report\\[2pt]
+\small Code, data and slides: \url{https://github.com/01manoj20/cross-mgt8803}}
 \date{December 2026}
 
 \begin{document}
@@ -330,6 +331,8 @@ The most structural fix is to stop storing facts as a growing text file and stor
 % ---------------------------------------------------------------------
 
 A deliberately naive design (desk agents that standardise, one shared file and a master agent with a seven-pattern prompt) was enough to catch all seven planted cross-desk problems in our synthetic bank, each at the first daily checkpoint after its evidence appeared. Its failures are just as informative. It cannot see a link that never reaches the file (F8). It repeats an immaterial alert because it does not know the firm's limits and has no memory of dismissals. And its design will not scale, because the file only grows and the model does its own arithmetic. The fixes point in one direction: give the agents entity metadata, keep history in a store or graph rather than one long file, and move arithmetic into tools. The language model then does what it is good at, reading documents and explaining a risk, while code does the linking and the sums. In every version, a named person makes the decision.
+
+\paragraph{Code and data.} All code, the synthetic bank's data, the agent runs (including the F8 stress test), the slide-deck source and this report are in the project repository: \url{https://github.com/01manoj20/cross-mgt8803}.
 
 % ---------------------------------------------------------------------
 \begin{thebibliography}{9}\small
